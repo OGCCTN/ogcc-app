@@ -1,20 +1,110 @@
 [
   {
-    "name": "The Smith Family",
+    "name": "April Fox",
     "type": "Prayer",
-    "date": "2026-11-03",
-    "request": "Sample request — edit content/prayers.json. Please pray for healing as Mr. Smith recovers from surgery."
+    "date": "2026-11-22",
+    "request": ""
   },
   {
-    "name": "Anonymous",
+    "name": "Carson Fields",
+    "type": "Prayer",
+    "date": "2026-11-22",
+    "request": ""
+  },
+  {
+    "name": "Dawson and Hannah",
+    "type": "Prayer",
+    "date": "2026-11-22",
+    "request": ""
+  },
+  {
+    "name": "Dylan Poppleton",
+    "type": "Prayer",
+    "date": "2026-11-22",
+    "request": "prayers for all who attended his celebration of life last Sunday"
+  },
+  {
+    "name": "Ed Czanadday",
+    "type": "Prayer",
+    "date": "2026-11-22",
+    "request": ""
+  },
+  {
+    "name": "Elected Officials",
+    "type": "Prayer",
+    "date": "2026-11-22",
+    "request": "Pray for our elected officials, that they will serve in a biblical way."
+  },
+  {
+    "name": "The family of Hale Vance",
+    "type": "Prayer",
+    "date": "2026-11-22",
+    "request": ""
+  },
+  {
+    "name": "Heather Mann",
+    "type": "Prayer",
+    "date": "2026-11-22",
+    "request": "needs a kidney transplant"
+  },
+  {
+    "name": "Johnny Ledford and family",
+    "type": "Prayer",
+    "date": "2026-11-22",
+    "request": ""
+  },
+  {
+    "name": "Madalyn Griffith",
+    "type": "Prayer",
+    "date": "2026-11-22",
+    "request": "job loss"
+  },
+  {
+    "name": "Miranda Wilson",
     "type": "Praise",
-    "date": "2026-11-01",
-    "request": "Sample praise report — a new job after months of searching. God is good!"
+    "date": "2026-11-22",
+    "request": "expecting in May! Please keep her and Matt in your prayers as they moved to Florida on Thursday."
   },
   {
-    "name": "Our Youth Group",
+    "name": "The family and friends of Mitch Kumer",
     "type": "Prayer",
-    "date": "2026-10-28",
-    "request": "Pray for our students as they invite friends to Wednesday nights."
+    "date": "2026-11-22",
+    "request": ""
+  },
+  {
+    "name": "Phoenix and John",
+    "type": "Prayer",
+    "date": "2026-11-22",
+    "request": ""
+  },
+  {
+    "name": "The family and friends of Dylan Poppleton",
+    "type": "Prayer",
+    "date": "2026-11-22",
+    "request": ""
+  },
+  {
+    "name": "Tanika Hailberg",
+    "type": "Prayer",
+    "date": "2026-11-22",
+    "request": ""
+  },
+  {
+    "name": "Thomas Townsend",
+    "type": "Prayer",
+    "date": "2026-11-22",
+    "request": ""
+  },
+  {
+    "name": "Sick Members",
+    "type": "Prayer",
+    "date": "2026-11-22",
+    "request": "Those members who are under the weather"
+  },
+  {
+    "name": "The Willis family",
+    "type": "Prayer",
+    "date": "2026-11-22",
+    "request": ""
   }
 ]
