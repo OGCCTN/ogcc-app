@@ -1,0 +1,35 @@
+[
+  {
+    "title": "Fall Festival & Trunk-or-Treat",
+    "date": "2026-10-31",
+    "time": "5:00 PM",
+    "endTime": "7:00 PM",
+    "location": "Oak Grove Christian Church",
+    "description": "An evening of family fun, food, games, and plenty of candy! FREE hotdogs, and it's open to EVERYONE.",
+    "image": "",
+    "link": "",
+    "linkText": ""
+  },
+  {
+    "title": "Thanksgiving Fellowship Meal",
+    "date": "2026-11-22",
+    "time": "12:15 PM",
+    "endTime": "",
+    "location": "Fellowship Hall",
+    "description": "Sample event — edit content/events.json to change this. Bring a side dish and join us after morning worship!",
+    "image": "",
+    "link": "",
+    "linkText": ""
+  },
+  {
+    "title": "Christmas Eve Candlelight Service",
+    "date": "2026-12-24",
+    "time": "6:00 PM",
+    "endTime": "",
+    "location": "Sanctuary",
+    "description": "Sample event. Past events hide themselves automatically.",
+    "image": "",
+    "link": "",
+    "linkText": ""
+  }
+]

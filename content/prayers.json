@@ -1,0 +1,20 @@
+[
+  {
+    "name": "The Smith Family",
+    "type": "Prayer",
+    "date": "2026-11-03",
+    "request": "Sample request — edit content/prayers.json. Please pray for healing as Mr. Smith recovers from surgery."
+  },
+  {
+    "name": "Anonymous",
+    "type": "Praise",
+    "date": "2026-11-01",
+    "request": "Sample praise report — a new job after months of searching. God is good!"
+  },
+  {
+    "name": "Our Youth Group",
+    "type": "Prayer",
+    "date": "2026-10-28",
+    "request": "Pray for our students as they invite friends to Wednesday nights."
+  }
+]
