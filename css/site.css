@@ -62,7 +62,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .top > * { margin: 0; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; }
 .brand img { width: 46px; height: auto; }
-.brand span { font: 400 26px/1 var(--display); letter-spacing: .04em; padding-top: 3px; }
+.brand span { font: 400 26px/1 var(--display); letter-spacing: .04em; padding-top: 3px; white-space: nowrap; }
 
 /* ---------- Hero ---------- */
 .hero {
@@ -99,9 +99,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 /* ---------- Features ---------- */
 .inside { padding-top: 84px; padding-bottom: 40px; }
 .features { list-style: none; padding: 0; margin-top: 30px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.features li { padding: 24px 22px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line); }
-.ic { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 15px; background: var(--orange-wash); color: var(--orange-text); margin-bottom: 16px; }
-.ic svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.features li { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; align-items: start; padding: 22px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line); }
+.features li > :not(.ic) { grid-column: 2; }
+.ic { grid-row: 1 / span 2; color: var(--orange-text); padding-top: 1px; }
+.ic svg { display: block; width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .features h3 { font: 400 28px/.95 var(--display); letter-spacing: .02em; }
 .features p { margin: 8px 0 0; color: var(--muted); font-size: 16px; }
 
@@ -157,7 +158,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .features { grid-template-columns: 1fr 1fr; }
   .visit { grid-template-columns: 1fr; padding-left: var(--gutter); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
   .visit-photo { min-height: 220px; border-radius: 24px 24px 0 0; }
-  .visit-body { border-radius: 0 0 24px 24px; border-left: 1px solid var(--line); border-top: 0; }
+  .visit-body { border-radius: 0 0 24px 24px; border: 1px solid var(--line); border-top: 0; }
 }
 @media (max-width: 560px) {
   body { font-size: 16px; }
