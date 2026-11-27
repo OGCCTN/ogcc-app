@@ -1,16 +1,59 @@
 {
   "name": "Oak Grove Christian Church",
   "short_name": "Oak Grove",
-  "description": "Sermons, prayer, events and giving for Oak Grove Christian Church.",
-  "start_url": "./",
+  "description": "Sermons with notes, the prayer list, events and giving for Oak Grove Christian Church in Elizabethton, TN.",
+  "start_url": "./app.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#1c1b1b",
   "theme_color": "#222121",
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "./",
+  "categories": [
+    "lifestyle",
+    "education"
+  ],
+  "screenshots": [
+    {
+      "src": "screens/home.webp",
+      "sizes": "780x1688",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Home: a live countdown to the next service and the latest message"
+    },
+    {
+      "src": "screens/sermon.webp",
+      "sizes": "780x1688",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Sermons with video or audio and notes you can fill in"
+    },
+    {
+      "src": "screens/events.webp",
+      "sizes": "780x1688",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Upcoming events you can add to your calendar"
+    }
   ]
 }

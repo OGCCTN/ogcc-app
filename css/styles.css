@@ -773,3 +773,8 @@ body.has-install main { padding-bottom: calc(var(--tabbar-h) + var(--safe-b) + 1
   .hero-img { transform: none !important; }
 }
 .event .btn-row .btn { white-space: nowrap; font-size: 19px; padding-inline: 12px; }
+html.shot .install { display: none !important; }
+/* Screenshot mode (app.html?shot): everything at rest, no entrance motion. */
+html.shot *, html.shot *::before, html.shot *::after { animation: none !important; transition: none !important; }
+html.shot .reveal-up > * { opacity: 1; transform: none; }
+html.shot .hero-img { transform: none; }

@@ -3,12 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Oak Grove Christian Church</title>
-  <meta name="description" content="Sermons, prayer, events and giving for Oak Grove Christian Church in Elizabethton, TN.">
+  <title>Oak Grove app: sermons, prayer, events and giving</title>
+  <meta name="description" content="The free Oak Grove Christian Church app. Sermons with notes, the prayer list, upcoming events and online giving. No app store and no account.">
   <meta name="theme-color" content="#222121">
   <meta name="color-scheme" content="dark">
+  <meta property="og:title" content="The Oak Grove app">
+  <meta property="og:description" content="Sermons with notes, the prayer list, upcoming events and online giving, free on your phone.">
+  <meta property="og:image" content="https://app.ogcctn.church/screens/home.webp">
+  <meta property="og:url" content="https://app.ogcctn.church/">
 
-  <!-- Installable app (PWA) -->
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -17,85 +20,160 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Oak Grove">
 
-  <!-- Same fonts as ogcctn.church -->
+  <script>
+    /* Opened from the home screen, or an old app link (#/sermons)? Go straight into the app. */
+    (function () {
+      var standalone = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+      if (standalone || /^#\//.test(location.hash)) location.replace("app.html" + (location.hash || ""));
+    })();
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <link rel="preload" as="image" href="images/hero.jpg">
-  <link rel="stylesheet" href="css/styles.css">
-  <script>
-    /* Decide before first paint whether the intro plays (once per visit). */
-    try { if (sessionStorage.getItem("introSeen") === "1") document.documentElement.classList.add("no-intro"); } catch (e) {}
-  </script>
+  <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-  <!-- ============ Animated intro ============ -->
-  <div class="intro" id="intro" aria-hidden="true">
-    <div class="intro-glow"></div>
-    <div class="intro-stage">
-      <svg class="intro-mark" viewBox="0 0 2000 1103" role="img">
-        <defs>
-          <mask id="markMask" maskUnits="userSpaceOnUse" x="0" y="0" width="2000" height="1103">
-            <!-- The logo is one continuous stroke: the O flows straight into the G. -->
-            <path id="strokeA" class="mask-stroke" d="M 913 814 A 448 448 0 1 1 999 551 A 448 448 0 0 0 1447 999 A 448 448 0 0 0 1895 551 L 1420 551"/>
-            <path id="strokeB" class="mask-stroke" d="M 1104 263 A 448 448 0 0 1 1868 398"/>
-          </mask>
-          <filter id="sparkBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
-        </defs>
-        <image href="images/og-orange.png" width="2000" height="1103" mask="url(#markMask)"/>
-        <!-- Bright "pen tip" that leads the stroke (paths copied from the mask by intro.js) -->
-        <path class="spark spark-glow" id="sparkA1" data-from="strokeA"/>
-        <path class="spark" id="sparkA2" data-from="strokeA"/>
-        <path class="spark spark-glow" id="sparkB1" data-from="strokeB"/>
-        <path class="spark" id="sparkB2" data-from="strokeB"/>
-      </svg>
-      <div class="intro-word" id="introWord"><span class="intro-oak">Oak Grove</span></div>
-      <div class="intro-sub" id="introSub">Christian Church</div>
-      <div class="intro-tag" id="introTag">Disciples make disciples</div>
-    </div>
-    <button class="intro-skip" id="introSkip" type="button" tabindex="-1">Skip</button>
-  </div>
-  <div class="intro-curtain" id="introCurtain" aria-hidden="true"></div>
-
-  <!-- ============ App shell ============ -->
-  <div class="backdrop" aria-hidden="true"></div>
-
-  <header class="topbar" id="topbar">
-    <button class="back" id="backBtn" aria-label="Back" hidden>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
-    </button>
-    <a class="brand" href="#/" id="brand" aria-label="Oak Grove home">
-      <img src="images/og-white.png" alt="" width="44" height="24">
-      <span id="brandName">Oak Grove</span>
-    </a>
-    <div class="page-title" id="pageTitle" aria-hidden="true"></div>
+  <header class="top">
+    <a class="brand" href="./" aria-label="Oak Grove app home"><img src="images/og-white.png" alt="" width="46" height="25"><span>Oak Grove</span></a>
+    <a class="btn ghost small" href="app.html">Open the app</a>
   </header>
 
-  <main id="app" tabindex="-1"></main>
+  <main>
+    <!-- ============ Hero ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <svg class="mark" viewBox="0 0 2000 1103" aria-hidden="true">
+          <defs>
+            <mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="2000" height="1103">
+              <path class="draw a" pathLength="1" d="M 913 814 A 448 448 0 1 1 999 551 A 448 448 0 0 0 1447 999 A 448 448 0 0 0 1895 551 L 1420 551"/>
+              <path class="draw b" pathLength="1" d="M 1104 263 A 448 448 0 0 1 1868 398"/>
+            </mask>
+          </defs>
+          <image href="images/og-orange.png" width="2000" height="1103" mask="url(#m)"/>
+        </svg>
+        <p class="kicker">Oak Grove Christian Church, Elizabethton, TN</p>
+        <h1 id="hero-title">Take Oak Grove with you.</h1>
+        <p class="lede">Sermons with notes, the prayer list, upcoming events and online giving, all in one free app. There's no app store and no account to make.</p>
+        <div class="cta">
+          <button class="btn primary big" type="button" id="get">Get the app</button>
+          <a class="btn ghost big" href="app.html">Open it in your browser</a>
+        </div>
+        <p class="installed" id="installedNote" hidden>Installed. Look for the orange OG on your home screen.</p>
+      </div>
+      <div class="phones" aria-hidden="true">
+        <figure class="phone p2"><img src="screens/sermon.webp" alt="" width="390" height="844" loading="lazy"></figure>
+        <figure class="phone p1"><img src="screens/home.webp" alt="" width="390" height="844"></figure>
+        <figure class="phone p3"><img src="screens/events.webp" alt="" width="390" height="844" loading="lazy"></figure>
+      </div>
+    </section>
 
-  <nav class="tabbar" id="tabbar" aria-label="Main">
-    <span class="tab-pill" id="tabPill" aria-hidden="true"></span>
-    <a href="#/" data-tab="home"><svg viewBox="0 0 24 24"><path d="M3.5 10.2 12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v-5.8H9.2v5.8H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span>Home</span></a>
-    <a href="#/sermons" data-tab="sermons"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.75"/><path d="M10.2 8.6v6.8l5.6-3.4z"/></svg><span>Sermons</span></a>
-    <a href="#/prayer" data-tab="prayer"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-8.9-9.6A4.9 4.9 0 0 1 12 7.3a4.9 4.9 0 0 1 8.9 3.6C19.5 15.9 12 20.5 12 20.5z"/></svg><span>Prayer</span></a>
-    <a href="#/events" data-tab="events"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8.5 3v4M15.5 3v4"/></svg><span>Events</span></a>
-    <a href="#/give" data-tab="give"><svg viewBox="0 0 24 24"><path d="M19.5 12.5v6.5a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 19v-6.5M3 8h18v4.5H3zM12 20.5V8M12 8H8.2a2.4 2.4 0 1 1 0-4.8C11 3.2 12 8 12 8zm0 0h3.8a2.4 2.4 0 1 0 0-4.8C13 3.2 12 8 12 8z"/></svg><span>Give</span></a>
-  </nav>
+    <!-- ============ What's in it ============ -->
+    <section class="inside" aria-labelledby="inside-title">
+      <h2 id="inside-title">What's in it</h2>
+      <ul class="features">
+        <li>
+          <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.75"/><path d="M10.2 8.6v6.8l5.6-3.4z"/></svg></span>
+          <h3>Every sermon, with notes</h3>
+          <p>Watch or listen to Sunday's message and follow the notes. Fill-in-the-blanks save on your phone.</p>
+        </li>
+        <li>
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-8.9-9.6A4.9 4.9 0 0 1 12 7.3a4.9 4.9 0 0 1 8.9 3.6C19.5 15.9 12 20.5 12 20.5z"/></svg></span>
+          <h3>Prayer list and praises</h3>
+          <p>Send a request or a praise report, and pray along with this week's list.</p>
+        </li>
+        <li>
+          <span class="ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8.5 3v4M15.5 3v4"/></svg></span>
+          <h3>What's coming up</h3>
+          <p>Events from ogcctn.church show up on their own. Add any of them to your calendar in one tap.</p>
+        </li>
+        <li>
+          <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <h3>Countdown to Sunday</h3>
+          <p>The home screen shows when we meet next, down to the minute.</p>
+        </li>
+        <li>
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M19.5 12.5v6.5a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 19v-6.5M3 8h18v4.5H3zM12 20.5V8M12 8H8.2a2.4 2.4 0 1 1 0-4.8C11 3.2 12 8 12 8zm0 0h3.8a2.4 2.4 0 1 0 0-4.8C13 3.2 12 8 12 8z"/></svg></span>
+          <h3>Give in a few taps</h3>
+          <p>Give once or set up a recurring gift through Church Center, the same as our website.</p>
+        </li>
+        <li>
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+          <h3>Directions and times</h3>
+          <p>Service times and one-tap directions to 436 Jim Elliott Rd.</p>
+        </li>
+      </ul>
+    </section>
 
-  <div class="install" id="installBar" hidden>
-    <img src="icons/icon-192.png" alt="" width="40" height="40">
-    <div class="install-text" id="installText">Add Oak Grove to your home screen</div>
-    <button class="install-btn" id="installBtn" type="button">Install</button>
-    <button class="install-close" id="installClose" type="button" aria-label="Dismiss">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-    </button>
-  </div>
+    <!-- ============ Install ============ -->
+    <section class="install" id="install" aria-labelledby="install-title">
+     <div class="in">
+      <h2 id="install-title">Put it on your phone in 30 seconds</h2>
+      <p class="intro">The Oak Grove app installs straight from this page instead of an app store. It's free, and once it's on your home screen it opens like any other app.</p>
 
-  <!-- Church Center giving pop-up (same one your website uses) -->
-  <script src="https://js.churchcenter.com/modal/v1" defer></script>
+      <div class="tabs" role="tablist" aria-label="Your device">
+        <button type="button" role="tab" id="t-iphone" data-tab="iphone" aria-controls="p-iphone">iPhone</button>
+        <button type="button" role="tab" id="t-android" data-tab="android" aria-controls="p-android">Android</button>
+        <button type="button" role="tab" id="t-computer" data-tab="computer" aria-controls="p-computer">Computer</button>
+      </div>
+
+      <div class="panel" id="p-iphone" role="tabpanel" aria-labelledby="t-iphone">
+        <ol class="steps">
+          <li>Open <b class="host">app.ogcctn.church</b> in <b>Safari</b>. Chrome on iPhone works too.</li>
+          <li>Tap the <span class="key"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 13V2M6 5.5 10 2l4 3.5M6 8H4v10h12V8h-2"/></svg>Share</span> button. On newer iPhones it's inside the <span class="key">•••</span> menu.</li>
+          <li>Scroll down and tap <span class="key"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="2.5" width="15" height="15" rx="3.5"/><path d="M10 6.5v7M6.5 10h7"/></svg>Add to Home Screen</span>. If you see an "Open as Web App" switch, leave it on.</li>
+          <li>Tap <b>Add</b>. The orange OG is now on your home screen.</li>
+        </ol>
+      </div>
+
+      <div class="panel" id="p-android" role="tabpanel" aria-labelledby="t-android" hidden>
+        <p class="install-now" data-install-wrap hidden><button class="btn primary big" type="button" data-install>Install the Oak Grove app</button></p>
+        <ol class="steps">
+          <li>Open <b class="host">app.ogcctn.church</b> in <b>Chrome</b>.</li>
+          <li>Tap <b>Install</b> when Chrome offers it, or tap the <span class="key">⋮</span> menu and choose <span class="key">Add to home screen</span>.</li>
+          <li>Tap <b>Install</b>. Oak Grove shows up on your home screen and in your app list.</li>
+        </ol>
+      </div>
+
+      <div class="panel computer" id="p-computer" role="tabpanel" aria-labelledby="t-computer" hidden>
+        <div class="qr-wrap" id="qrWrap" hidden>
+          <div class="qr" id="qr" role="img" aria-label="QR code that opens this page"></div>
+        </div>
+        <div>
+          <p><b>The app is made for phones.</b> Point your phone's camera at the code, or go to <b class="host">app.ogcctn.church</b>, then follow the iPhone or Android steps.</p>
+          <p>Want it on this computer too? In Chrome or Edge, click the install icon at the right end of the address bar.</p>
+          <p class="install-now" data-install-wrap hidden><button class="btn primary" type="button" data-install>Install on this computer</button></p>
+        </div>
+      </div>
+
+      <p class="private">There's no account to make. Sermon notes, "I prayed" marks and your place in a sermon are saved only on your phone. Prayer requests go to our prayer team.</p>
+     </div>
+    </section>
+
+    <!-- ============ Visit ============ -->
+    <section class="visit" aria-labelledby="visit-title">
+      <div class="visit-photo" role="img" aria-label="Oak Grove Christian Church building"></div>
+      <div class="visit-body">
+        <h2 id="visit-title">Come see us</h2>
+        <ul class="times" id="times">
+          <li><span>Sunday Mornings</span><b>11:00 AM</b></li>
+          <li><span>Sunday Nights</span><b>6:00 PM</b></li>
+          <li><span>Wednesday Nights</span><b>6:30 PM</b></li>
+        </ul>
+        <p class="addr" id="addr">436 Jim Elliott Rd, Elizabethton, TN 37643</p>
+        <a class="btn ghost" id="directions" href="https://maps.google.com/?q=436+Jim+Elliott+Rd,+Elizabethton,+TN+37643" target="_blank" rel="noopener">Get directions</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <img src="images/og-white.png" alt="" width="52" height="29">
+    <p>Oak Grove Christian Church</p>
+    <p><a href="https://www.ogcctn.church" target="_blank" rel="noopener">ogcctn.church</a> <span aria-hidden="true">|</span> <a href="https://www.ogcctn.church/contact-us" target="_blank" rel="noopener">Contact us</a></p>
+  </footer>
+
   <script src="js/config.js"></script>
-  <script src="js/intro.js"></script>
-  <script src="js/app.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
+  <script src="js/site.js" defer></script>
 </body>
 </html>

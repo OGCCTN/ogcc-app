@@ -10,6 +10,8 @@ A free, installable phone app (PWA) for Oak Grove Christian Church. It has:
 
 What's new in the redesign:
 
+- **A download page.** The address people visit (like app.ogcctn.church) opens a page that shows the app and walks them through installing it on iPhone, Android or a computer, with an Install button where the browser supports one and a QR code for computers. The app itself lives at `app.html`, and the installed app opens straight into it.
+
 - **Animated intro.** The orange OG draws itself as one continuous stroke, "Oak Grove" rises in, and an orange curtain lifts to show the app. It plays once each time someone opens the app (tap to skip). On phones set to "Reduce motion" it shows the logo briefly instead.
 - **Live countdown on Home** to the next gathering. It switches to "Happening now" while a service is going on.
 - **Custom sermon player.** Skip back 15 seconds or forward 30, change speed, and pick up where you left off.
@@ -227,7 +229,10 @@ In VS Code, install the **Live Server** extension, right-click `index.html`, and
 ## Files
 
 ```
-index.html             app shell
+index.html             download page (what people see first)
+app.html               the app itself
+css/site.css  js/site.js   download page styles and script
+screens/               app screenshots for the download page and install screen
 js/config.js           ← your settings and home-screen blocks
 js/intro.js            opening animation (no need to edit)
 js/app.js              app logic (no need to edit)

@@ -1,10 +1,13 @@
 /* Service worker: makes the app installable and work offline.
    Everything is "network first", so when you publish changes people
    get them right away; the saved copy is only used when offline. */
-const CACHE = "ogcc-v2";
+const CACHE = "ogcc-v3";
 const SHELL = [
   "./",
   "index.html",
+  "app.html",
+  "css/site.css",
+  "js/site.js",
   "css/styles.css",
   "js/config.js",
   "js/intro.js",
@@ -56,7 +59,7 @@ self.addEventListener("fetch", (e) => {
         return res;
       })
       .catch(() =>
-        caches.match(req, { ignoreSearch: true }).then((hit) => hit || (req.mode === "navigate" ? caches.match("index.html") : Response.error()))
+        caches.match(req, { ignoreSearch: true }).then((hit) => hit || (req.mode === "navigate" ? caches.match(new URL(req.url).pathname.endsWith("app.html") ? "app.html" : "index.html") : Response.error()))
       )
   );
 });
