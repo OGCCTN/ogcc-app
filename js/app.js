@@ -889,8 +889,7 @@
         '<li><span class="row-icon">' + icon("lock") + "</span><span><b>Secure</b><span>Gifts are processed by Church Center, Planning Center's giving platform.</span></span></li>" +
         '<li><span class="row-icon">' + icon("target") + "</span><span><b>You choose where it goes</b><span>Pick the fund for your gift each time you give.</span></span></li>" +
         '<li><span class="row-icon">' + icon("repeat") + "</span><span><b>Recurring gifts</b><span>Start, change or stop a recurring gift any time from your Church Center account.</span></span></li>" +
-      "</ul></section>" +
-      '<blockquote class="verse"><p>“God loves a cheerful giver.”</p><cite>2 Corinthians 9:7</cite></blockquote>'
+      "</ul></section>"
     );
     measureScroll();
   }
